@@ -22,6 +22,11 @@ int create_server_socket(int port){
         close(server_fd);
         return -1;
     }
+    if (listen(server_fd, 5) < 0) {
+        perror("listen");
+        close(server_fd);
+        return -1;
+    }
     return server_fd;
 }
 
